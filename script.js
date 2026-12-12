@@ -9,12 +9,12 @@
    Yahan apne project URL aur anon key daalna.
 */
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://kthdpdpiffgqhabtylls.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_1s4h2WcPsbHJv-mVIj_Srw_CkWHvMoM";
 
 const SUPABASE_READY =
-  !SUPABASE_URL.startsWith("YOUR_") &&
-  !SUPABASE_ANON_KEY.startsWith("YOUR_");
+  !SUPABASE_URL.startsWith("https://kthdpdpiffgqhabtylls.supabase.co") &&
+  !SUPABASE_ANON_KEY.startsWith("sb_publishable_1s4h2WcPsbHJv-mVIj_Srw_CkWHvMoM");
 
 const supabaseClient =
   SUPABASE_READY && window.supabase
