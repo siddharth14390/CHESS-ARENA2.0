@@ -2,359 +2,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess Arena 3.0</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Arena</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
-
-<header class="topbar">
-  <a class="brand" href="#">
-    <span class="brand-mark">♞</span>
-    <span>
-      CHESS<span class="brand-accent">ARENA</span>
-      <small>THE NEXT MOVE IS YOURS</small>
-    </span>
-  </a>
-
-  <nav>
-    <a href="#play">Play</a>
-    <a href="#levels">Difficulty</a>
-  </nav>
-
-  <a class="top-cta" href="#play">Start playing ↗</a>
+<header>
+    <div class="logo">♞ CHESS ARENA</div>
+    <div class="online">● ONLINE</div>
 </header>
 
 <main>
-
-<section class="hero">
-
-  <div class="hero-copy">
-
-    <div class="eyebrow">
-      <span class="pulse"></span>
-      YOUR PERSONAL CHESS ARENA
-    </div>
-
-    <h1>
-      Every move.<br>
-      <span>One step</span> ahead.
-    </h1>
-
-    <p>
-      A cleaner board. A sharper challenge.
-      Choose your strength and make your move.
-    </p>
-
-    <div class="hero-actions">
-      <a class="primary-btn" href="#play">
-        Play chess →
-      </a>
-
-      <a class="text-btn" href="#levels">
-        Explore levels ↓
-      </a>
-    </div>
-
-    <div class="hero-stats">
-      <div>
-        <b>100–3200</b>
-        <small>PLAYING STRENGTH</small>
-      </div>
-
-      <i></i>
-
-      <div>
-        <b>64</b>
-        <small>INFINITE PLANS</small>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="hero-art">
-
-    <div class="orbit orbit-a"></div>
-    <div class="orbit orbit-b"></div>
-    <div class="hero-glow"></div>
-
-    <div class="floating-piece queen">♛</div>
-    <div class="floating-piece knight">♞</div>
-    <div class="floating-piece bishop">♝</div>
-
-    <div class="art-caption">
-      THINK. PLAN. PLAY.
-    </div>
-
-  </div>
-
-  <div class="scroll-cue">
-    SCROLL TO ENTER THE ARENA
-  </div>
-
-</section>
-
-<section class="play-section" id="play">
-
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">THE MAIN EVENT</div>
-      <h2>Take your <span>seat.</span></h2>
-    </div>
-
-    <div class="live-pill">
-      <span></span> READY TO PLAY
-    </div>
-  </div>
-
-  <div class="game-layout">
-
-    <div class="board-panel">
-
-      <div class="board-topline">
-        <div class="player">
-          <span class="avatar bot">♟</span>
-          <div>
-            <b>ARENA ENGINE</b>
-            <small id="engine-label">Computer · 1200 ELO</small>
-          </div>
-        </div>
-
-        <span class="rating-chip" id="rating-chip">1200</span>
-      </div>
-
-      <div class="board-wrap">
-
-        <div class="rank-labels">
-          <span>8</span><span>7</span>
-          <span>6</span><span>5</span>
-          <span>4</span><span>3</span>
-          <span>2</span><span>1</span>
-        </div>
-
-        <div id="chessboard" class="chessboard"></div>
-
-        <div class="file-labels">
-          <span>a</span><span>b</span>
-          <span>c</span><span>d</span>
-          <span>e</span><span>f</span>
-          <span>g</span><span>h</span>
-        </div>
-
-      </div>
-
-      <div class="board-footer">
+    <section class="game">
 
         <div class="player">
-          <span class="avatar you">♙</span>
-          <div>
-            <b>YOU</b>
-            <small id="turn-label">White to move</small>
-          </div>
+            <span>♟ Computer</span>
+            <span id="botElo">100 ELO</span>
         </div>
 
-        <div class="game-actions">
-          <button id="undo-btn">↶</button>
-          <button id="reset-btn">⟳</button>
+        <div id="board" class="board"></div>
+
+        <div class="player">
+            <span>♙ You</span>
+            <span>WHITE</span>
         </div>
 
-      </div>
+    </section>
 
-      <div id="game-message" class="game-message">
-        Your move. Select a piece, then a highlighted square.
-      </div>
+    <aside class="sidebar">
 
-    </div>
+        <h2>Play Computer</h2>
 
-    <aside class="control-panel">
-
-      <div class="control-title">
-        <span class="mini-icon">✦</span>
-        <div>
-          <h3>Choose your challenge</h3>
-          <p>Set the strength of your opponent.</p>
-        </div>
-      </div>
-
-      <div class="selected-level">
-        <div>
-          <small>YOUR OPPONENT</small>
-          <strong id="selected-name">Club Player</strong>
+        <div class="status" id="status">
+            Your turn
         </div>
 
-        <div class="elo-number">
-          <b id="elo-value">1200</b>
-          <small>ELO</small>
+        <div class="difficulty">
+            <h3>Bot Difficulty</h3>
+
+            <div class="elo">
+                <span id="eloValue">100</span>
+                <span>ELO</span>
+            </div>
+
+            <input
+                type="range"
+                id="eloSlider"
+                min="100"
+                max="3200"
+                step="50"
+                value="100"
+            >
+
+            <div class="range">
+                <span>100 Beginner</span>
+                <span>3200 Master</span>
+            </div>
         </div>
-      </div>
 
-      <div class="range-head">
-        <label for="elo-range">Difficulty</label>
-        <span id="level-tag">INTERMEDIATE</span>
-      </div>
-
-      <input
-        id="elo-range"
-        type="range"
-        min="100"
-        max="3200"
-        step="100"
-        value="1200"
-      >
-
-      <div class="range-ends">
-        <span>100 · Beginner</span>
-        <span>3200 · Master</span>
-      </div>
-
-      <div class="quick-levels" id="quick-levels">
-
-        <button data-elo="300">
-          <b>300</b><small>Beginner</small>
-        </button>
-
-        <button data-elo="800">
-          <b>800</b><small>Casual</small>
-        </button>
-
-        <button class="active" data-elo="1200">
-          <b>1200</b><small>Club</small>
-        </button>
-
-        <button data-elo="1800">
-          <b>1800</b><small>Advanced</small>
-        </button>
-
-        <button data-elo="2400">
-          <b>2400</b><small>Expert</small>
-        </button>
-
-        <button data-elo="3200">
-          <b>3200</b><small>Master</small>
-        </button>
-
-      </div>
-
-      <button id="new-game-btn" class="primary-btn full">
-        Start new game →
-      </button>
-
-      <p class="engine-note">
-        Difficulty is an approximate engine strength,
-        not an official rating.
-      </p>
-
-      <div class="tip-card">
-        <span>♟</span>
-        <div>
-          <b>Small tip</b>
-          <p>
-            Control the centre, develop your pieces,
-            and keep your king safe.
-          </p>
+        <div class="buttons">
+            <button onclick="newGame()">New Game</button>
+            <button onclick="undoMove()">Undo</button>
+            <button onclick="flipBoard()">Flip Board</button>
         </div>
-      </div>
+
+        <h3>Move History</h3>
+        <div id="history"></div>
 
     </aside>
-
-  </div>
-
-</section>
-
-<section class="levels-section" id="levels">
-
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">FIND YOUR LEVEL</div>
-      <h2>From first move to <span>grandmaster.</span></h2>
-    </div>
-
-    <p>
-      Pick a challenge that pushes you
-      to think one move further.
-    </p>
-  </div>
-
-  <div class="level-grid">
-
-    <button class="level-card" data-pick="300">
-      <span class="level-symbol">♙</span>
-      <small>01 / START HERE</small>
-      <b>Beginner</b>
-      <strong>100–500</strong>
-      <p>Learn the rhythm. Build confidence.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="level-card" data-pick="800">
-      <span class="level-symbol">♘</span>
-      <small>02 / BUILD SKILLS</small>
-      <b>Casual</b>
-      <strong>600–1000</strong>
-      <p>Spot simple tactics and plans.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="level-card featured" data-pick="1400">
-      <span class="level-symbol">♗</span>
-      <small>03 / FIND YOUR EDGE</small>
-      <b>Intermediate</b>
-      <strong>1100–1600</strong>
-      <p>Make purposeful moves.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="level-card" data-pick="1900">
-      <span class="level-symbol">♜</span>
-      <small>04 / LEVEL UP</small>
-      <b>Advanced</b>
-      <strong>1700–2200</strong>
-      <p>Handle complex positions.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="level-card" data-pick="2500">
-      <span class="level-symbol">♛</span>
-      <small>05 / ELITE PLAY</small>
-      <b>Expert</b>
-      <strong>2300–2800</strong>
-      <p>Precision and deep plans.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-    <button class="level-card" data-pick="3200">
-      <span class="level-symbol">♚</span>
-      <small>06 / THE SUMMIT</small>
-      <b>Master</b>
-      <strong>2900–3200</strong>
-      <p>Face the toughest challenge.</p>
-      <span class="card-arrow">↗</span>
-    </button>
-
-  </div>
-
-</section>
-
 </main>
-
-<footer>
-  <a class="brand footer-brand" href="#">
-    <span class="brand-mark">♞</span>
-    <span>CHESS<span class="brand-accent">ARENA</span></span>
-  </a>
-
-  <span>BUILT FOR THE LOVE OF CHESS.</span>
-
-  <a href="#">BACK TO TOP ↑</a>
-</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="script.js"></script>
