@@ -1,304 +1,238 @@
 
-const chess = new Chess();
+const game = new Chess();
 
-let selectedSquare = null;
-let legalMoves = [];
-let playerColor = "w";
-let computerThinking = false;
-let selectedElo = 1000;
+const board = document.getElementById("board");
 
-const boardElement = document.getElementById("chessboard");
-const eloRange = document.getElementById("elo-range");
-const eloValue = document.getElementById("elo-value");
-const selectedName = document.getElementById("selected-name");
-const levelTag = document.getElementById("level-tag");
-const turnLabel = document.getElementById("turn-label");
-const gameMessage = document.getElementById("game-message");
+let selected = null;
+let flipped = false;
+let botThinking = false;
+let engine = null;
 
-const pieceSymbols = {
-  wk: "♔", wq: "♕", wr: "♖", wb: "♗", wn: "♘", wp: "♙",
-  bk: "♚", bq: "♛", br: "♜", bb: "♝", bn: "♞", bp: "♟"
+const pieces = {
+    w: {
+        k: "♔", q: "♕", r: "♖",
+        b: "♗", n: "♘", p: "♙"
+    },
+    b: {
+        k: "♚", q: "♛", r: "♜",
+        b: "♝", n: "♞", p: "♟"
+    }
 };
 
-const levels = [
-  { min: 100, max: 500, name: "Beginner" },
-  { min: 600, max: 1000, name: "Easy" },
-  { min: 1100, max: 1500, name: "Intermediate" },
-  { min: 1600, max: 2000, name: "Advanced" },
-  { min: 2100, max: 2600, name: "Expert" },
-  { min: 2700, max: 3200, name: "Master" }
-];
+function drawBoard() {
+    board.innerHTML = "";
 
-function getLevel(elo) {
-  return levels.find(level => elo >= level.min && elo <= level.max)
-    || levels[0];
-}
+    const ranks = flipped
+        ? [1,2,3,4,5,6,7,8]
+        : [8,7,6,5,4,3,2,1];
 
-function updateLevel() {
-  const level = getLevel(selectedElo);
+    const files = flipped
+        ? ["h","g","f","e","d","c","b","a"]
+        : ["a","b","c","d","e","f","g","h"];
 
-  eloValue.textContent = selectedElo;
-  selectedName.textContent = level.name;
-  levelTag.textContent = level.name;
+    ranks.forEach((rank, row) => {
+        files.forEach((file, col) => {
 
-  document.querySelectorAll(".quick-levels button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      Number(button.dataset.elo) === selectedElo
-    );
-  });
+            const square = file + rank;
+            const piece = game.get(square);
 
-  document.querySelectorAll(".level-card").forEach(card => {
-    card.classList.toggle(
-      "active",
-      Number(card.dataset.elo) === selectedElo
-    );
-  });
-}
+            const div = document.createElement("div");
 
-function setElo(value) {
-  selectedElo = Math.max(100, Math.min(3200, Number(value)));
-  if (eloRange) eloRange.value = selectedElo;
-  updateLevel();
-}
+            div.className = "square " +
+                ((row + col) % 2 === 0 ? "light" : "dark");
 
-function renderBoard() {
-  if (!boardElement) return;
+            if (selected === square) {
+                div.classList.add("selected");
+            }
 
-  boardElement.innerHTML = "";
+            const moves = selected
+                ? game.moves({
+                    square: selected,
+                    verbose: true
+                })
+                : [];
 
-  const board = chess.board();
+            if (moves.some(m => m.to === square)) {
+                div.classList.add(
+                    piece ? "capture" : "possible"
+                );
+            }
 
-  for (let row = 0; row < 8; row++) {
-    for (let col = 0; col < 8; col++) {
-      const square = document.createElement("div");
-      const file = "abcdefgh"[col];
-      const rank = 8 - row;
-      const squareName = file + rank;
+            if (piece) {
+                const span = document.createElement("span");
 
-      square.className = `square ${(row + col) % 2 === 0 ? "light" : "dark"}`;
-      square.dataset.square = squareName;
+                span.className = "piece " +
+                    (piece.color === "w"
+                        ? "white-piece"
+                        : "black-piece");
 
-      const piece = board[row][col];
+                span.textContent =
+                    pieces[piece.color][piece.type];
 
-      if (piece) {
-        const symbol = pieceSymbols[piece.color + piece.type];
-        const pieceElement = document.createElement("span");
-        pieceElement.className = "chess-piece";
-        pieceElement.textContent = symbol;
+                div.appendChild(span);
+            }
 
-        // White and black pieces remain visually distinct.
-        pieceElement.style.color = piece.color === "w" ? "#ffffff" : "#17121f";
-        pieceElement.style.textShadow = piece.color === "w"
-          ? "0 2px 3px #40304f"
-          : "0 2px 3px #c9b5df";
+            div.onclick = () => clickSquare(square);
 
-        square.appendChild(pieceElement);
-      }
-
-      if (selectedSquare === squareName) {
-        square.classList.add("selected");
-      }
-
-      if (legalMoves.some(move => move.to === squareName)) {
-        square.classList.add("legal");
-      }
-
-      square.addEventListener("click", () => handleSquareClick(squareName));
-      boardElement.appendChild(square);
-    }
-  }
-
-  updateTurn();
-}
-
-function updateTurn() {
-  if (!turnLabel) return;
-
-  if (chess.game_over()) {
-    if (chess.in_checkmate()) {
-      turnLabel.textContent = chess.turn() === "b"
-        ? "You won!"
-        : "Computer won!";
-      gameMessage.textContent = "Checkmate! Start a new game to play again.";
-    } else {
-      turnLabel.textContent = "Game drawn";
-      gameMessage.textContent = "The game ended in a draw.";
-    }
-    return;
-  }
-
-  turnLabel.textContent = chess.turn() === "w"
-    ? "Your turn"
-    : "Computer's turn";
-
-  if (chess.in_check()) {
-    gameMessage.textContent = "Check!";
-  } else if (!computerThinking) {
-    gameMessage.textContent = "Choose a piece and make your move.";
-  }
-}
-
-function handleSquareClick(square) {
-  if (chess.game_over() || computerThinking || chess.turn() !== playerColor) {
-    return;
-  }
-
-  const piece = chess.get(square);
-
-  if (selectedSquare) {
-    const move = chess.move({
-      from: selectedSquare,
-      to: square,
-      promotion: "q"
+            board.appendChild(div);
+        });
     });
 
-    if (move) {
-      selectedSquare = null;
-      legalMoves = [];
-      renderBoard();
-
-      if (!chess.game_over()) {
-        computerThinking = true;
-        updateTurn();
-        window.setTimeout(computerMove, 450);
-      }
-      return;
-    }
-  }
-
-  if (piece && piece.color === playerColor) {
-    selectedSquare = square;
-    legalMoves = chess.moves({ square, verbose: true });
-  } else {
-    selectedSquare = null;
-    legalMoves = [];
-  }
-
-  renderBoard();
+    updateHistory();
+    updateStatus();
 }
 
-// This is a basic demo opponent, not a genuine rated chess engine.
-function computerMove() {
-  if (chess.game_over()) {
-    computerThinking = false;
-    updateTurn();
-    return;
-  }
+function clickSquare(square) {
 
-  const moves = chess.moves({ verbose: true });
+    if (botThinking || game.game_over() ||
+        game.turn() !== "w") return;
 
-  if (!moves.length) {
-    computerThinking = false;
-    updateTurn();
-    return;
-  }
+    const piece = game.get(square);
 
-  const move = chooseComputerMove(moves);
+    if (selected) {
 
-  chess.move({
-    from: move.from,
-    to: move.to,
-    promotion: "q"
-  });
+        const move = game.move({
+            from: selected,
+            to: square,
+            promotion: "q"
+        });
 
-  computerThinking = false;
-  renderBoard();
+        if (move) {
+            selected = null;
+            drawBoard();
+            setTimeout(botMove, 300);
+            return;
+        }
+
+        if (piece && piece.color === "w") {
+            selected = square;
+        } else {
+            selected = null;
+        }
+
+    } else if (piece && piece.color === "w") {
+        selected = square;
+    }
+
+    drawBoard();
 }
 
-function chooseComputerMove(moves) {
-  // Higher demo levels prefer captures and checks more often.
-  const strength = (selectedElo - 100) / 3100;
+function updateHistory() {
+    const history = game.history();
 
-  const scoredMoves = moves.map(move => {
-    let score = Math.random() * (1.2 - strength);
+    document.getElementById("history").textContent =
+        history.length ? history.join("  ") : "No moves yet.";
+}
 
-    if (move.captured) {
-      score += strength * 2;
+function updateStatus() {
+    const status = document.getElementById("status");
+
+    if (game.in_checkmate()) {
+        status.textContent = "Checkmate!";
+    } else if (game.in_draw()) {
+        status.textContent = "Game drawn!";
+    } else {
+        status.textContent = botThinking
+            ? "Computer thinking..."
+            : game.in_check()
+                ? "Check! Your move."
+                : "Your move";
     }
-
-    if (move.san.includes("+")) {
-      score += strength * 1.5;
-    }
-
-    if (move.san.includes("#")) {
-      score += 100;
-    }
-
-    return { move, score };
-  });
-
-  scoredMoves.sort((a, b) => b.score - a.score);
-
-  const choiceCount = Math.max(
-    1,
-    Math.ceil(scoredMoves.length * (1 - strength * 0.85))
-  );
-
-  return scoredMoves[Math.floor(Math.random() * choiceCount)].move;
 }
 
 function newGame() {
-  chess.reset();
-  selectedSquare = null;
-  legalMoves = [];
-  computerThinking = false;
-  renderBoard();
-  gameMessage.textContent = "New game started. Your move!";
+    game.reset();
+    selected = null;
+    botThinking = false;
+
+    if (engine) engine.postMessage("stop");
+
+    drawBoard();
 }
 
 function undoMove() {
-  if (computerThinking) return;
+    if (botThinking) return;
 
-  chess.undo();
+    game.undo();
 
-  // Undo the computer's last move too, if present.
-  if (chess.turn() === "w") {
-    chess.undo();
-  }
-
-  selectedSquare = null;
-  legalMoves = [];
-  renderBoard();
-  gameMessage.textContent = "Last move undone.";
-}
-
-// Slider
-if (eloRange) {
-  eloRange.addEventListener("input", event => {
-    setElo(event.target.value);
-  });
-}
-
-// Quick difficulty buttons
-document.querySelectorAll(".quick-levels button").forEach(button => {
-  button.addEventListener("click", () => {
-    setElo(button.dataset.elo);
-  });
-});
-
-// Difficulty cards
-document.querySelectorAll(".level-card").forEach(card => {
-  card.addEventListener("click", () => {
-    if (card.dataset.elo) {
-      setElo(card.dataset.elo);
-      document.getElementById("game").scrollIntoView({
-        behavior: "smooth"
-      });
+    if (game.turn() === "b") {
+        game.undo();
     }
-  });
+
+    selected = null;
+    drawBoard();
+}
+
+function flipBoard() {
+    flipped = !flipped;
+    drawBoard();
+}
+
+// Difficulty slider
+const slider = document.getElementById("eloSlider");
+
+slider.addEventListener("input", () => {
+    document.getElementById("eloValue").textContent = slider.value;
+    document.getElementById("botElo").textContent =
+        slider.value + " ELO";
 });
 
-// Game controls
-document.getElementById("new-game-btn")?.addEventListener("click", newGame);
-document.getElementById("reset-btn")?.addEventListener("click", newGame);
-document.getElementById("undo-btn")?.addEventListener("click", undoMove);
+// Stockfish engine
+function startEngine() {
+    engine = new Worker(
+        "https://cdn.jsdelivr.net/npm/stockfish@16.0.0/bin/stockfish-16.0.0-lite-single.js"
+    );
 
-// Hero buttons
-document.getElementById("play-now-btn")?.addEventListener("click", () => {
-  document.getElementById("game").scrollIntoView({ behavior: "smooth" });
-});
+    engine.postMessage("uci");
 
-// Start
-setElo(1000);
-renderBoard();
+    engine.onmessage = function(event) {
+        const line = event.data;
+
+        if (line === "uciok") {
+            engine.postMessage("isready");
+        }
+
+        if (line.startsWith("bestmove")) {
+            const move = line.split(" ")[1];
+
+            if (move && move !== "(none)") {
+                game.move({
+                    from: move.substring(0, 2),
+                    to: move.substring(2, 4),
+                    promotion: move[4] || "q"
+                });
+            }
+
+            botThinking = false;
+            drawBoard();
+        }
+    };
+}
+
+function botMove() {
+    if (game.game_over()) return;
+
+    if (!engine) {
+        startEngine();
+    }
+
+    botThinking = true;
+    drawBoard();
+
+    const elo = Number(slider.value);
+
+    engine.postMessage("position fen " + game.fen());
+
+    engine.postMessage(
+        "setoption name UCI_LimitStrength value true"
+    );
+
+    engine.postMessage(
+        "setoption name UCI_Elo value " +
+        Math.max(1320, Math.min(3190, elo))
+    );
+
+    engine.postMessage("go depth 10");
+}
+
+drawBoard();
