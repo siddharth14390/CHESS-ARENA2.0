@@ -4,572 +4,360 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b1c">
-
   <title>Chess Arena 3.0</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/1.4.0/chess.min.js"></script>
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="ambient ambient-a"></div>
-<div class="ambient ambient-b"></div>
-
-<div class="app-shell">
-
-  <!-- SIDEBAR -->
-
-  <aside class="sidebar">
-
-    <a class="brand" href="#">
-      <span class="brand-mark">♞</span>
-      <span>
-        CHESS<span class="brand-accent">ARENA</span>
-        <small>3.0 / PLAY BEYOND</small>
-      </span>
-    </a>
-
-    <div class="side-label">MENU</div>
-
-    <button class="nav-item active" data-page="home">
-      <span>⌂</span> Home
-    </button>
-
-    <button class="nav-item" data-page="computer">
-      <span>♟</span> Play computer
-    </button>
-
-    <button class="nav-item" data-page="online">
-      <span>◎</span> Multiplayer
-    </button>
-
-    <button class="nav-item" data-page="puzzles">
-      <span>◇</span> Puzzles <em>SOON</em>
-    </button>
-
-    <div class="sidebar-bottom">
-
-      <div class="mini-profile">
-        <div class="avatar" id="sideAvatar">?</div>
-
-        <div class="profile-copy">
-          <b id="sideName">Guest player</b>
-          <small id="sideStatus">Playing as guest</small>
-        </div>
-
-        <button id="authOpen" class="icon-btn">↗</button>
-      </div>
-
-      <div class="side-foot">
-        MADE FOR THE LOVE OF CHESS
-      </div>
-
-    </div>
-  </aside>
-
-
-  <!-- MAIN WEBSITE -->
-
-  <main class="main">
-
-    <header class="topbar">
-
-      <div>
-        <div class="eyebrow">THE NEXT MOVE IS YOURS</div>
-        <div class="top-title" id="pageTitle">
-          Welcome to the arena
-        </div>
-      </div>
-
-      <div class="top-actions">
-
-        <span class="online-pill">
-          <i></i> ARENA ONLINE
-        </span>
-
-        <button class="profile-button" id="topAuth">
-          <span class="avatar small" id="topAvatar">?</span>
-          <span id="topAuthText">Sign in</span>
-        </button>
-
-      </div>
-    </header>
-
-
-    <!-- HOME PAGE -->
-
-    <section class="page active" id="page-home">
-
-      <div class="hero-card">
-
-        <div class="hero-copy">
-
-          <div class="eyebrow purple">
-            YOUR BOARD. YOUR BATTLE.
-          </div>
-
-          <h1>
-            Make your<br>
-            <span>next move.</span>
-          </h1>
-
-          <p>
-            Challenge the engine, invite a friend,
-            or find an opponent.
-            Every game starts here.
-          </p>
-
-          <div class="hero-buttons">
-
-            <button class="primary-btn" id="heroPlay">
-              ▶ <span>PLAY CHESS</span> <b>→</b>
-            </button>
-
-            <button class="secondary-btn" data-goto="online">
-              Find an opponent
-            </button>
-
-          </div>
-
-          <div class="hero-stats">
-            <div><b>∞</b><small>WAYS TO PLAY</small></div>
-            <div><b>1v1</b><small>LIVE MATCHES</small></div>
-            <div><b>24/7</b><small>READY TO PLAY</small></div>
-          </div>
-
-        </div>
-
-        <div class="hero-art">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="hero-glow"></div>
-          <div class="hero-piece">♞</div>
-          <div class="hero-caption">
-            STRATEGY<br>STARTS HERE
-          </div>
-        </div>
-
-      </div>
-
-
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">CHOOSE YOUR MODE</div>
-          <h2>Enter the board</h2>
-        </div>
-
-        <span class="muted">Pick your challenge</span>
-      </div>
-
-
-      <div class="mode-grid">
-
-        <button class="mode-card" data-goto="computer">
-          <span class="mode-icon">♟</span>
-          <span class="mode-title">Play computer</span>
-          <span class="mode-desc">Train against Stockfish engine.</span>
-          <span class="mode-arrow">↗</span>
-        </button>
-
-        <button class="mode-card featured" data-goto="online">
-          <span class="mode-icon">♙</span>
-          <span class="mode-title">Play online</span>
-          <span class="mode-desc">Find a live opponent or invite a friend.</span>
-          <span class="mode-arrow">↗</span>
-        </button>
-
-        <button class="mode-card" data-goto="online">
-          <span class="mode-icon">⌁</span>
-          <span class="mode-title">Play a friend</span>
-          <span class="mode-desc">Create a private room with a code.</span>
-          <span class="mode-arrow">↗</span>
-        </button>
-
-      </div>
-
-
-      <div class="notice">
-        <span>✦</span>
-        <div>
-          <b>Welcome to Chess Arena 3.0</b>
-          <small>Sign in to save your profile. Guest play is available for computer games.</small>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- COMPUTER CHESS -->
-
-    <section class="page" id="page-computer">
-
-      <div class="game-layout">
-
-        <div class="board-column">
-
-          <div class="game-heading">
-            <div>
-              <div class="eyebrow purple">SOLO MATCH</div>
-              <h2>Play computer</h2>
-            </div>
-
-            <span class="level-chip">STOCKFISH</span>
-          </div>
-
-
-          <div class="player-strip">
-            <div class="avatar">♟</div>
-            <div>
-              <b>Stockfish</b>
-              <small id="engineLabel">Engine opponent</small>
-            </div>
-            <span class="player-rating">ENGINE</span>
-          </div>
-
-
-          <div class="board-frame">
-
-            <div class="board-coordinates top-coords">
-              <span>8</span><span>7</span>
-              <span>6</span><span>5</span>
-              <span>4</span><span>3</span>
-              <span>2</span><span>1</span>
-            </div>
-
-            <div class="chessboard" id="computerBoard"></div>
-
-            <div class="file-coords">
-              <span>a</span><span>b</span>
-              <span>c</span><span>d</span>
-              <span>e</span><span>f</span>
-              <span>g</span><span>h</span>
-            </div>
-
-          </div>
-
-
-          <div class="player-strip bottom-player">
-            <div class="avatar user-avatar" id="computerUserAvatar">?</div>
-            <div>
-              <b id="computerUserName">You</b>
-              <small>White · Your turn</small>
-            </div>
-            <span class="player-rating">YOU</span>
-          </div>
-
-        </div>
-
-
-        <!-- GAME SETTINGS -->
-
-        <aside class="game-panel">
-
-          <div class="panel-head">
-            <b>Game settings</b>
-            <span class="live-dot">● READY</span>
-          </div>
-
-          <label class="field-label" for="engineLevel">
-            ENGINE STRENGTH
-          </label>
-
-          <select id="engineLevel">
-            <option value="1">Beginner</option>
-            <option value="5" selected>Club player</option>
-            <option value="10">Advanced</option>
-            <option value="15">Expert</option>
-            <option value="20">Maximum</option>
-          </select>
-
-
-          <label class="field-label" for="playerColor">
-            PLAY AS
-          </label>
-
-          <select id="playerColor">
-            <option value="w">White</option>
-            <option value="b">Black</option>
-          </select>
-
-
-          <div class="game-status" id="computerStatus">
-            Your turn. Make a move.
-          </div>
-
-
-          <div class="move-head">
-            <b>Move history</b>
-            <button class="text-btn" id="copyFen">Copy FEN</button>
-          </div>
-
-          <div class="move-list" id="computerMoves">
-            Moves will appear here.
-          </div>
-
-
-          <div class="panel-actions">
-            <button class="primary-btn full" id="newComputer">
-              ↻ New game
-            </button>
-
-            <button class="secondary-btn full" id="undoComputer">
-              ↶ Undo move
-            </button>
-          </div>
-
-          <small class="engine-note">
-            Stockfish loads from a public CDN.
-          </small>
-
-        </aside>
-
-      </div>
-
-    </section>
-
-
-    <!-- MULTIPLAYER -->
-
-    <section class="page" id="page-online">
-
-      <div class="section-heading online-heading">
-
-        <div>
-          <div class="eyebrow purple">LIVE MULTIPLAYER</div>
-          <h2>Find your opponent</h2>
-          <p class="muted">
-            Play a quick match or create a private room for a friend.
-          </p>
-        </div>
-
-        <span class="online-pill">
-          <i></i> REALTIME
-        </span>
-
-      </div>
-
-
-      <div class="online-grid">
-
-        <article class="online-card">
-
-          <div class="online-card-icon">◎</div>
-
-          <h3>Quick match</h3>
-
-          <p>
-            Join the matchmaking queue and get paired
-            with another player waiting online.
-          </p>
-
-          <button class="primary-btn full" id="quickMatch">
-            FIND OPPONENT →
-          </button>
-
-          <div class="card-foot" id="queueStatus">
-            Requires Supabase setup and sign-in.
-          </div>
-
-        </article>
-
-
-        <article class="online-card">
-
-          <div class="online-card-icon">♧</div>
-
-          <h3>Play with a friend</h3>
-
-          <p>
-            Create a private room and share its code.
-            Your friend can join from anywhere.
-          </p>
-
-          <button class="primary-btn full" id="createRoom">
-            CREATE PRIVATE ROOM →
-          </button>
-
-          <div class="room-join">
-            <input id="roomCode" placeholder="Enter room code" maxlength="8">
-            <button class="secondary-btn" id="joinRoom">JOIN</button>
-          </div>
-
-          <div class="card-foot" id="roomStatus">
-            Room codes are case-insensitive.
-          </div>
-
-        </article>
-
-      </div>
-
-
-      <!-- ONLINE GAME BOARD -->
-
-      <div class="online-game hidden" id="onlineGame">
-
-        <div class="online-game-top">
-          <div>
-            <div class="eyebrow purple">LIVE GAME</div>
-            <h2>
-              Private match
-              <span id="activeRoomCode"></span>
-            </h2>
-          </div>
-
-          <button class="secondary-btn" id="leaveRoom">
-            Leave game
-          </button>
-        </div>
-
-
-        <div class="online-board-wrap">
-
-          <div class="player-strip">
-            <div class="avatar">♟</div>
-            <div>
-              <b id="opponentName">Opponent</b>
-              <small id="opponentColor">Black</small>
-            </div>
-          </div>
-
-          <div class="board-frame">
-            <div class="chessboard" id="onlineBoard"></div>
-          </div>
-
-          <div class="player-strip">
-            <div class="avatar user-avatar" id="onlineUserAvatar">?</div>
-            <div>
-              <b id="onlineUserName">You</b>
-              <small id="myColor">White</small>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="game-status" id="onlineStatus">
-          Waiting for opponent...
-        </div>
-
-        <div class="move-list" id="onlineMoves"></div>
-
-      </div>
-
-    </section>
-
-
-    <!-- PUZZLES -->
-
-    <section class="page" id="page-puzzles">
-
-      <div class="coming-card">
-        <div class="coming-icon">◇</div>
-        <div class="eyebrow purple">COMING SOON</div>
-        <h2>Sharpen your instincts.</h2>
-        <p>Daily tactics and chess puzzles are on the roadmap.</p>
-        <button class="secondary-btn" data-goto="home">
-          Back to home
-        </button>
-      </div>
-
-    </section>
-
-
-    <footer>
-      CHESS ARENA 3.0 · BUILT FOR THE NEXT MOVE
-    </footer>
-
-  </main>
-
-</div>
-
-
-<!-- LOGIN MODAL -->
-
-<div class="modal-backdrop hidden" id="authModal">
-
-  <div class="modal">
-
-    <button class="modal-close" id="authClose">×</button>
-
-    <div class="brand modal-brand">
-      <span class="brand-mark">♞</span>
-      <span>
-        CHESS<span class="brand-accent">ARENA</span>
-        <small>YOUR GAME. YOUR IDENTITY.</small>
-      </span>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">♞</span>
+    <span>
+      CHESS<span class="brand-accent">ARENA</span>
+      <small>THE NEXT MOVE IS YOURS</small>
+    </span>
+  </a>
+
+  <nav>
+    <a href="#play">Play</a>
+    <a href="#levels">Difficulty</a>
+  </nav>
+
+  <a class="top-cta" href="#play">Start playing ↗</a>
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="hero-copy">
+
+    <div class="eyebrow">
+      <span class="pulse"></span>
+      YOUR PERSONAL CHESS ARENA
     </div>
 
-    <h2 id="authTitle">Welcome back</h2>
+    <h1>
+      Every move.<br>
+      <span>One step</span> ahead.
+    </h1>
 
-    <p class="muted" id="authSubtitle">
-      Sign in to save your chess profile.
+    <p>
+      A cleaner board. A sharper challenge.
+      Choose your strength and make your move.
     </p>
 
+    <div class="hero-actions">
+      <a class="primary-btn" href="#play">
+        Play chess →
+      </a>
 
-    <button class="google-btn" id="googleSignIn">
-      <span class="google-g">G</span>
-      Continue with Google
-    </button>
-
-
-    <div class="or-line">
-      <span>OR WITH EMAIL</span>
+      <a class="text-btn" href="#levels">
+        Explore levels ↓
+      </a>
     </div>
 
+    <div class="hero-stats">
+      <div>
+        <b>100–3200</b>
+        <small>PLAYING STRENGTH</small>
+      </div>
 
-    <form id="emailForm">
+      <i></i>
 
-      <label class="field-label" for="emailInput">
-        EMAIL ADDRESS
-      </label>
-
-      <input
-        id="emailInput"
-        type="email"
-        placeholder="you@example.com"
-        required
-      >
-
-      <label class="field-label" for="passwordInput">
-        PASSWORD
-      </label>
-
-      <input
-        id="passwordInput"
-        type="password"
-        placeholder="At least 6 characters"
-        minlength="6"
-        required
-      >
-
-      <button class="primary-btn full" type="submit" id="emailSubmit">
-        SIGN IN / CREATE ACCOUNT
-      </button>
-
-    </form>
-
-
-    <div class="auth-message" id="authMessage"></div>
-
-    <small class="modal-note">
-      Play fair and respect other players.
-    </small>
+      <div>
+        <b>64</b>
+        <small>INFINITE PLANS</small>
+      </div>
+    </div>
 
   </div>
 
-</div>
+  <div class="hero-art">
 
+    <div class="orbit orbit-a"></div>
+    <div class="orbit orbit-b"></div>
+    <div class="hero-glow"></div>
 
-<div class="toast" id="toast"></div>
+    <div class="floating-piece queen">♛</div>
+    <div class="floating-piece knight">♞</div>
+    <div class="floating-piece bishop">♝</div>
+
+    <div class="art-caption">
+      THINK. PLAN. PLAY.
+    </div>
+
+  </div>
+
+  <div class="scroll-cue">
+    SCROLL TO ENTER THE ARENA
+  </div>
+
+</section>
+
+<section class="play-section" id="play">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE MAIN EVENT</div>
+      <h2>Take your <span>seat.</span></h2>
+    </div>
+
+    <div class="live-pill">
+      <span></span> READY TO PLAY
+    </div>
+  </div>
+
+  <div class="game-layout">
+
+    <div class="board-panel">
+
+      <div class="board-topline">
+        <div class="player">
+          <span class="avatar bot">♟</span>
+          <div>
+            <b>ARENA ENGINE</b>
+            <small id="engine-label">Computer · 1200 ELO</small>
+          </div>
+        </div>
+
+        <span class="rating-chip" id="rating-chip">1200</span>
+      </div>
+
+      <div class="board-wrap">
+
+        <div class="rank-labels">
+          <span>8</span><span>7</span>
+          <span>6</span><span>5</span>
+          <span>4</span><span>3</span>
+          <span>2</span><span>1</span>
+        </div>
+
+        <div id="chessboard" class="chessboard"></div>
+
+        <div class="file-labels">
+          <span>a</span><span>b</span>
+          <span>c</span><span>d</span>
+          <span>e</span><span>f</span>
+          <span>g</span><span>h</span>
+        </div>
+
+      </div>
+
+      <div class="board-footer">
+
+        <div class="player">
+          <span class="avatar you">♙</span>
+          <div>
+            <b>YOU</b>
+            <small id="turn-label">White to move</small>
+          </div>
+        </div>
+
+        <div class="game-actions">
+          <button id="undo-btn">↶</button>
+          <button id="reset-btn">⟳</button>
+        </div>
+
+      </div>
+
+      <div id="game-message" class="game-message">
+        Your move. Select a piece, then a highlighted square.
+      </div>
+
+    </div>
+
+    <aside class="control-panel">
+
+      <div class="control-title">
+        <span class="mini-icon">✦</span>
+        <div>
+          <h3>Choose your challenge</h3>
+          <p>Set the strength of your opponent.</p>
+        </div>
+      </div>
+
+      <div class="selected-level">
+        <div>
+          <small>YOUR OPPONENT</small>
+          <strong id="selected-name">Club Player</strong>
+        </div>
+
+        <div class="elo-number">
+          <b id="elo-value">1200</b>
+          <small>ELO</small>
+        </div>
+      </div>
+
+      <div class="range-head">
+        <label for="elo-range">Difficulty</label>
+        <span id="level-tag">INTERMEDIATE</span>
+      </div>
+
+      <input
+        id="elo-range"
+        type="range"
+        min="100"
+        max="3200"
+        step="100"
+        value="1200"
+      >
+
+      <div class="range-ends">
+        <span>100 · Beginner</span>
+        <span>3200 · Master</span>
+      </div>
+
+      <div class="quick-levels" id="quick-levels">
+
+        <button data-elo="300">
+          <b>300</b><small>Beginner</small>
+        </button>
+
+        <button data-elo="800">
+          <b>800</b><small>Casual</small>
+        </button>
+
+        <button class="active" data-elo="1200">
+          <b>1200</b><small>Club</small>
+        </button>
+
+        <button data-elo="1800">
+          <b>1800</b><small>Advanced</small>
+        </button>
+
+        <button data-elo="2400">
+          <b>2400</b><small>Expert</small>
+        </button>
+
+        <button data-elo="3200">
+          <b>3200</b><small>Master</small>
+        </button>
+
+      </div>
+
+      <button id="new-game-btn" class="primary-btn full">
+        Start new game →
+      </button>
+
+      <p class="engine-note">
+        Difficulty is an approximate engine strength,
+        not an official rating.
+      </p>
+
+      <div class="tip-card">
+        <span>♟</span>
+        <div>
+          <b>Small tip</b>
+          <p>
+            Control the centre, develop your pieces,
+            and keep your king safe.
+          </p>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+<section class="levels-section" id="levels">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">FIND YOUR LEVEL</div>
+      <h2>From first move to <span>grandmaster.</span></h2>
+    </div>
+
+    <p>
+      Pick a challenge that pushes you
+      to think one move further.
+    </p>
+  </div>
+
+  <div class="level-grid">
+
+    <button class="level-card" data-pick="300">
+      <span class="level-symbol">♙</span>
+      <small>01 / START HERE</small>
+      <b>Beginner</b>
+      <strong>100–500</strong>
+      <p>Learn the rhythm. Build confidence.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="level-card" data-pick="800">
+      <span class="level-symbol">♘</span>
+      <small>02 / BUILD SKILLS</small>
+      <b>Casual</b>
+      <strong>600–1000</strong>
+      <p>Spot simple tactics and plans.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="level-card featured" data-pick="1400">
+      <span class="level-symbol">♗</span>
+      <small>03 / FIND YOUR EDGE</small>
+      <b>Intermediate</b>
+      <strong>1100–1600</strong>
+      <p>Make purposeful moves.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="level-card" data-pick="1900">
+      <span class="level-symbol">♜</span>
+      <small>04 / LEVEL UP</small>
+      <b>Advanced</b>
+      <strong>1700–2200</strong>
+      <p>Handle complex positions.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="level-card" data-pick="2500">
+      <span class="level-symbol">♛</span>
+      <small>05 / ELITE PLAY</small>
+      <b>Expert</b>
+      <strong>2300–2800</strong>
+      <p>Precision and deep plans.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+    <button class="level-card" data-pick="3200">
+      <span class="level-symbol">♚</span>
+      <small>06 / THE SUMMIT</small>
+      <b>Master</b>
+      <strong>2900–3200</strong>
+      <p>Face the toughest challenge.</p>
+      <span class="card-arrow">↗</span>
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#">
+    <span class="brand-mark">♞</span>
+    <span>CHESS<span class="brand-accent">ARENA</span></span>
+  </a>
+
+  <span>BUILT FOR THE LOVE OF CHESS.</span>
+
+  <a href="#">BACK TO TOP ↑</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
